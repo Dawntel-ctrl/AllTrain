@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AllTrain Iaido</title>
+    <style>
+      :root {
+        --ink: #151515;
+        --muted: #625f58;
+        --paper: #f6f1e8;
+        --panel: #fffaf0;
+        --line: #d8cdbb;
+        --red: #9b2f22;
+        --steel: #36454f;
+        --moss: #53684d;
+        --gold: #c0923d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          linear-gradient(90deg, rgba(21, 21, 21, 0.055) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(21, 21, 21, 0.045) 1px, transparent 1px),
+          var(--paper);
+        background-size: 34px 34px;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      aside {
+        padding: 26px;
+        color: #fffaf0;
+        background: linear-gradient(180deg, #181818, #2b1e1b);
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+
+      .mark {
+        width: 12px;
+        height: 68px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, var(--gold), var(--red));
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 0;
+        font-size: 1.45rem;
+      }
+
+      h2 {
+        margin-bottom: 18px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1;
+      }
+
+      h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.4rem, 3vw, 2.2rem);
+        line-height: 1.08;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+        line-height: 1.62;
+      }
+
+      aside p {
+        color: rgba(255, 250, 240, 0.72);
+      }
+
+      nav {
+        display: grid;
+        gap: 8px;
+      }
+
+      nav button {
+        min-height: 44px;
+        padding: 10px 12px;
+        color: rgba(255, 250, 240, 0.72);
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 6px;
+      }
+
+      nav button.active,
+      nav button:hover {
+        color: #fffaf0;
+        background: rgba(255, 250, 240, 0.08);
+        border-color: rgba(255, 250, 240, 0.18);
+      }
+
+      main {
+        padding: clamp(18px, 5vw, 54px);
+      }
+
+      .panel,
+      .card,
+      .setup {
+        background: rgba(255, 250, 240, 0.9);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 18px 60px rgba(21, 21, 21, 0.12);
+      }
+
+      .setup {
+        max-width: 880px;
+        margin: 8vh auto;
+        padding: clamp(24px, 5vw, 52px);
+      }
+
+      form,
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: var(--steel);
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        color: var(--ink);
+        background: #fffcf6;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      .primary,
+      .ghost,
+      .chip {
+        min-height: 44px;
+        padding: 11px 16px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-weight: 800;
+      }
+
+      .primary {
+        color: #fffaf0;
+        background: var(--red);
+      }
+
+      .ghost,
+      .chip {
+        color: var(--steel);
+        background: #f8eedf;
+        border-color: var(--line);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active,
+      .show {
+        display: block;
+      }
+
+      .hide {
+        display: none;
+      }
+
+      .dashboard-grid,
+      .lesson-grid,
+      .progress-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: 20px;
+      }
+
+      .panel,
+      .card {
+        padding: clamp(20px, 4vw, 34px);
+      }
+
+      .hero {
+        color: #fffaf0;
+        background: linear-gradient(135deg, rgba(21, 21, 21, 0.94), rgba(54, 69, 79, 0.86));
+      }
+
+      .hero p {
+        color: rgba(255, 250, 240, 0.76);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .metrics div,
+      .tag {
+        padding: 10px;
+        border-radius: 6px;
+        background: #f4ead7;
+        border: 1px solid var(--line);
+      }
+
+      .hero .metrics div {
+        background: rgba(255, 250, 240, 0.12);
+        border-color: rgba(255, 250, 240, 0.18);
+      }
+
+      .metrics strong,
+      .metrics span {
+        display: block;
+      }
+
+      .metrics strong {
+        font-size: 1.6rem;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0 20px;
+      }
+
+      .tag {
+        color: var(--steel);
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .section {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .teaching-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .teaching-card {
+        padding: 16px;
+        background: #f8eedf;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      .teaching-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--steel);
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .master-note {
+        margin-top: 18px;
+        padding: 18px;
+        color: #fffaf0;
+        background: linear-gradient(135deg, var(--moss), var(--steel));
+        border-radius: 6px;
+      }
+
+      .master-note p {
+        margin-bottom: 0;
+        color: rgba(255, 250, 240, 0.82);
+      }
+
+      .library {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+      }
+
+      .progress-track {
+        height: 12px;
+        margin: 18px 0;
+        overflow: hidden;
+        background: #e7dcc8;
+        border-radius: 999px;
+      }
+
+      .progress-track span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--red), var(--gold));
+      }
+
+      @media (max-width: 880px) {
+        .app,
+        .dashboard-grid,
+        .lesson-grid,
+        .progress-grid,
+        .teaching-grid,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          position: sticky;
+          top: 0;
+          z-index: 2;
+          padding: 14px;
+        }
+
+        .brand,
+        aside > p {
+          display: none;
+        }
+
+        nav {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        nav button {
+          text-align: center;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <p class="eyebrow">AllTrain</p>
+            <h1>Iaido Path</h1>
+          </div>
+        </div>
+        <nav>
+          <button class="active" data-screen="dashboard">Dashboard</button>
+          <button data-screen="lesson">Lesson</button>
+          <button data-screen="library">Library</button>
+          <button data-screen="progress">Progress</button>
+          <button data-screen="sensei">Sensei</button>
+        </nav>
+        <p style="margin-top: 28px;">Training guidance only. Formal rank and live-blade instruction require a qualified teacher.</p>
+      </aside>
+
+      <main>
+        <section id="setup" class="setup">
+          <p class="eyebrow">Begin the path</p>
+          <h2>Set your Iaido goal</h2>
+          <p>Tell AllTrain where you want to go. This first prototype builds a beginner daily path from a structured Iaido foundation curriculum.</p>
+
+          <form id="goal-form">
+            <label>
+              Goal
+              <textarea id="goal" rows="3" placeholder="I want to get to 2nd Dan in Iaido"></textarea>
+            </label>
+            <div class="grid">
+              <label>
+                Experience
+                <select id="experience">
+                  <option>New to Iaido</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                </select>
+              </label>
+              <label>
+                Days per week
+                <input id="frequency" type="number" min="1" max="7" value="4">
+              </label>
+              <label>
+                Equipment
+                <select id="equipment">
+                  <option>Bokken</option>
+                  <option>Iaito</option>
+                  <option>No equipment yet</option>
+                </select>
+              </label>
+              <label>
+                Training context
+                <select id="context">
+                  <option>Solo</option>
+                  <option>Dojo</option>
+                  <option>Both</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Limitations or safety notes
+              <input id="limitations" placeholder="Knee pain, small room, shoulder tightness">
+            </label>
+            <button class="primary" type="submit">Build Today's Path</button>
+          </form>
+        </section>
+
+        <section id="app-screen" class="hide">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" id="phase-label">Iaido Foundations</p>
+              <h2 id="title">Dashboard</h2>
+            </div>
+            <button class="ghost" id="reset" type="button">Reset Path</button>
+          </header>
+          <section id="dashboard" class="screen active"></section>
+          <section id="lesson" class="screen"></section>
+          <section id="library" class="screen"></section>
+          <section id="progress" class="screen"></section>
+          <section id="sensei" class="screen"></section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const lessons = [
+        {
+          title: "Begin With Respect",
+          phase: "Orientation and Safety",
+          technique: "Etiquette Foundation",
+          minutes: 15,
+          objective: "Learn the attitude and safety mindset that every Iaido session starts from.",
+          meaning: "Etiquette is not separate from Iaido. It trains attention before movement begins and teaches the student to treat the sword, space, and practice with seriousness.",
+          why: "A student who cannot begin calmly will usually move carelessly. Respect creates the mental frame that makes technical training possible.",
+          feel: "You should feel slower, quieter, and more deliberate before the first physical action.",
+          masterNote: "Do not rush to look skilled. First learn to arrive fully.",
+          warmup: ["Stand quietly for one minute.", "Take five slow breaths.", "Check the practice area."],
+          steps: ["Practice beginning and ending with a calm pause.", "Handle the training sword slowly.", "Repeat the start-and-finish ritual five times."],
+          mistakes: ["Rushing into movement.", "Treating etiquette as decoration.", "Letting the sword point carelessly."],
+          safety: ["Use a bokken or approved training tool.", "Do not practice with a live blade without qualified supervision."],
+          reflection: "Where did your attention drift during the beginning or ending of practice?"
+        },
+        {
+          title: "Own the Room Before You Move",
+          phase: "Orientation and Safety",
+          technique: "Practice Space Check",
+          minutes: 15,
+          objective: "Create a repeatable safety check before any physical practice.",
+          meaning: "The practice space is part of the lesson. Iaido asks you to know where your body, sword, and surroundings are before you move.",
+          why: "Solo training can become dangerous when the student thinks only about technique. Space awareness protects people, property, and your own focus.",
+          feel: "You should feel certain about your boundaries: floor, sides, overhead space, and where the sword must never point.",
+          masterNote: "A careless room creates careless practice. Own the room before you ask your body to move.",
+          warmup: ["Walk the practice area slowly.", "Check floor, side, and overhead clearance.", "Stand still and breathe for thirty seconds."],
+          steps: ["Perform the space check from memory.", "Name three places the sword should never point.", "Reset the space after a distraction."],
+          mistakes: ["Forgetting overhead clearance.", "Practicing near people or fragile objects.", "Assuming a familiar room is safe."],
+          safety: ["Stop if another person enters the space.", "Keep movement slow until control is certain."],
+          reflection: "What in your practice space deserves the most respect or caution?"
+        },
+        {
+          title: "Stand Like You Mean It",
+          phase: "Body and Sword Fundamentals",
+          technique: "Shisei: Posture",
+          minutes: 20,
+          objective: "Build a calm, upright posture without unnecessary tension.",
+          meaning: "Shisei means posture, but in practice it is also attitude made visible. The body should be upright, relaxed, ready, and honest.",
+          why: "Every draw, cut, and return depends on posture. If the spine collapses or the shoulders rise, the sword movement becomes noisy and disconnected.",
+          feel: "You should feel tall without stiffness, grounded without heaviness, and ready without leaning forward.",
+          masterNote: "Stillness is not empty. It is where the next movement is prepared.",
+          warmup: ["Gentle neck and shoulder rolls.", "Slow hip circles.", "Five relaxed breaths."],
+          steps: ["Stand with spine tall and shoulders relaxed.", "Keep the knees soft.", "Hold stillness for five breaths.", "Reset and repeat ten times."],
+          mistakes: ["Locking the knees.", "Lifting the shoulders.", "Confusing stiffness with discipline."],
+          safety: ["Avoid forcing posture into pain.", "Use a shorter session if joints feel strained."],
+          reflection: "Where did you confuse discipline with tension?"
+        },
+        {
+          title: "Hands Without Force",
+          phase: "Body and Sword Fundamentals",
+          technique: "Te no Uchi: Grip Awareness",
+          minutes: 20,
+          objective: "Develop a relaxed grip that can control the sword without squeezing.",
+          meaning: "Te no uchi is the way the hands hold and control the sword. It is not just grip strength; it is pressure, timing, and connection.",
+          why: "If the hands squeeze too hard, the shoulders and wrists lock. If the hands are too loose, the sword loses structure. Iaido needs control without panic.",
+          feel: "You should feel the sword connected to the hands, with the strongest awareness through the last fingers rather than a crushing fist.",
+          masterNote: "Power that begins as tension usually ends as error.",
+          warmup: ["Open and close the hands gently.", "Rotate wrists slowly.", "Review posture."],
+          steps: ["Hold the training sword with relaxed hands.", "Notice pressure through the little and ring fingers.", "Reset the grip twenty times without swinging."],
+          mistakes: ["Over-gripping.", "Letting wrists collapse.", "Ignoring the left hand."],
+          safety: ["Practice grip drills slowly.", "Do not swing quickly while experimenting with grip."],
+          reflection: "Did your hands become calmer or tighter as practice continued?"
+        },
+        {
+          title: "Quiet Feet",
+          phase: "Body and Sword Fundamentals",
+          technique: "Ashi Sabaki: Basic Footwork",
+          minutes: 20,
+          objective: "Practice stepping without losing posture or balance.",
+          meaning: "Ashi sabaki means footwork. In Iaido, the feet carry the body into correct position without disturbing posture or intent.",
+          why: "The sword cannot be clean if the body is arriving late, leaning, bouncing, or recovering balance. Quiet feet support quiet technique.",
+          feel: "You should feel the head stay level and the body move as one piece instead of falling into the next step.",
+          masterNote: "The step is not transportation. The step is technique.",
+          warmup: ["Ankle circles.", "Gentle knee bends.", "One minute of standing posture."],
+          steps: ["Practice forward stepping without a sword.", "Keep the head level.", "Pause after each step and check balance.", "Add the training sword only if movement stays controlled."],
+          mistakes: ["Bouncing while stepping.", "Dragging the feet carelessly.", "Moving faster than balance allows."],
+          safety: ["Practice without a sword first if balance is uncertain.", "Use a flat, dry surface."],
+          reflection: "What changed when you added the sword to the footwork?"
+        },
+        {
+          title: "Find the Saya",
+          phase: "Body and Sword Fundamentals",
+          technique: "Saya Awareness",
+          minutes: 20,
+          objective: "Develop awareness of the scabbard side before practicing draw mechanics.",
+          meaning: "Saya awareness teaches the relationship between the sword, scabbard, hands, hips, and centerline before the draw begins.",
+          why: "Many beginner errors in drawing come from poor setup. If the hands and body are disorganized before movement, the draw becomes rushed and crooked.",
+          feel: "You should feel the setup become repeatable, with the hands finding their place without needing to stare down.",
+          masterNote: "The draw begins before the blade moves.",
+          warmup: ["Posture reset.", "Grip reset.", "Practice space check."],
+          steps: ["Settle into posture.", "Place the hands slowly as if preparing for the draw.", "Keep the shoulders relaxed.", "Reset completely before each repetition."],
+          mistakes: ["Moving the shoulders too much.", "Looking down constantly.", "Rushing toward the draw."],
+          safety: ["Keep this drill slow and non-cutting.", "Do not use a sharp sword for solo setup practice."],
+          reflection: "Could you organize the hands without losing posture?"
+        },
+        {
+          title: "First Draw Awareness",
+          phase: "Core Iaido Actions",
+          technique: "Nukitsuke Introduction",
+          minutes: 25,
+          objective: "Introduce the initial draw action slowly and safely.",
+          meaning: "Nukitsuke is the initial drawing action, often understood as drawing and cutting as one connected movement.",
+          why: "This is one of the defining ideas of Iaido. The sword does not come out casually; the draw has purpose, line, posture, and control.",
+          feel: "You should feel the hands, body, and sword begin together rather than the arm yanking the sword ahead of the body.",
+          masterNote: "The first movement reveals the whole student.",
+          warmup: ["Practice space check.", "Posture reset.", "Saya awareness drill."],
+          steps: ["Begin from stable posture.", "Organize the hands before moving.", "Start the draw slowly.", "Stop at a controlled endpoint.", "Reset carefully."],
+          mistakes: ["Snatching with arm speed.", "Losing posture.", "Practicing too fast."],
+          safety: ["Use a bokken or blunt training tool.", "Keep repetitions slow unless supervised."],
+          reflection: "Where did the draw become less controlled?"
+        },
+        {
+          title: "Cut With Control",
+          phase: "Core Iaido Actions",
+          technique: "Kiritsuke Introduction",
+          minutes: 25,
+          objective: "Practice a controlled finishing cut without chasing speed or force.",
+          meaning: "Kiritsuke is the finishing cut. In beginner practice, it teaches line, posture, endpoint control, and composure after decisive action.",
+          why: "A cut is not just a swing. It must travel on a clean path and finish with the body still organized.",
+          feel: "You should feel the cut settle into a clear endpoint rather than crashing through it.",
+          masterNote: "A clean cut ends with control, not relief.",
+          warmup: ["Overhead clearance check.", "Shoulder rolls.", "Grip reset."],
+          steps: ["Raise the sword slowly.", "Cut along a clean line.", "Stop with posture intact.", "Pause before resetting."],
+          mistakes: ["Using shoulders only.", "Cutting past balance.", "Chasing speed."],
+          safety: ["Confirm overhead clearance before every set.", "Stop if shoulder tension becomes painful."],
+          reflection: "Did the cut feel clearer when you reduced effort?"
+        }
+      ];
+
+      const techniques = [...new Map(lessons.map((lesson) => [lesson.technique, lesson])).values()];
+      let state = load();
+
+      const setup = document.querySelector("#setup");
+      const appScreen = document.querySelector("#app-screen");
+      const title = document.querySelector("#title");
+      const phaseLabel = document.querySelector("#phase-label");
+
+      document.querySelector("#goal-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        state = {
+          profile: {
+            goal: document.querySelector("#goal").value.trim() || "Build a disciplined Iaido foundation",
+            experience: document.querySelector("#experience").value,
+            frequency: document.querySelector("#frequency").value,
+            equipment: document.querySelector("#equipment").value,
+            context: document.querySelector("#context").value,
+            limitations: document.querySelector("#limitations").value.trim()
+          },
+          completed: [],
+          logs: [],
+          screen: "dashboard"
+        };
+        save();
+        startApp();
+      });
+
+      document.querySelector("#reset").addEventListener("click", () => {
+        localStorage.removeItem("alltrain-standalone");
+        location.reload();
+      });
+
+      document.querySelectorAll("nav button").forEach((button) => {
+        button.addEventListener("click", () => show(button.dataset.screen));
+      });
+
+      if (state.profile) {
+        startApp();
+      }
+
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem("alltrain-standalone")) || { profile: null, completed: [], logs: [], screen: "dashboard" };
+        } catch {
+          return { profile: null, completed: [], logs: [], screen: "dashboard" };
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem("alltrain-standalone", JSON.stringify(state));
+        } catch {
+        }
+      }
+
+      function startApp() {
+        setup.classList.add("hide");
+        appScreen.classList.remove("hide");
+        render();
+        show(state.screen || "dashboard");
+      }
+
+      function currentLesson() {
+        return lessons.find((lesson) => !state.completed.includes(lesson.title)) || lessons[lessons.length - 1];
+      }
+
+      function percent() {
+        return Math.round((state.completed.length / lessons.length) * 100);
+      }
+
+      function render() {
+        const lesson = currentLesson();
+        phaseLabel.textContent = lesson.phase;
+        renderDashboard(lesson);
+        renderLesson(lesson);
+        renderLibrary();
+        renderProgress();
+        renderSensei(lesson);
+      }
+
+      function show(name) {
+        state.screen = name;
+        save();
+        document.querySelectorAll(".screen").forEach((screen) => screen.classList.toggle("active", screen.id === name));
+        document.querySelectorAll("nav button").forEach((button) => button.classList.toggle("active", button.dataset.screen === name));
+        title.textContent = { dashboard: "Dashboard", lesson: "Daily Lesson", library: "Technique Library", progress: "Progress", sensei: "AI Sensei" }[name];
+      }
+
+      function renderDashboard(lesson) {
+        document.querySelector("#dashboard").innerHTML = `
+          <div class="dashboard-grid">
+            <article class="panel hero">
+              <p class="eyebrow">Iaido Foundations</p>
+              <h3>${clean(state.profile.goal)}</h3>
+              <p>A structured beginner path for etiquette, safety, posture, sword handling, and calm daily practice.</p>
+              <div class="metrics">
+                <div><strong>${state.completed.length}/${lessons.length}</strong><span>Lessons</span></div>
+                <div><strong>${percent()}%</strong><span>Path</span></div>
+                <div><strong>${clean(state.profile.frequency)}x</strong><span>Weekly</span></div>
+              </div>
+            </article>
+            <article class="panel">
+              <p class="eyebrow">Today</p>
+              <h3>${lesson.title}</h3>
+              <p>${lesson.objective}</p>
+              <div class="meta"><span class="tag">${lesson.technique}</span><span class="tag">${lesson.phase}</span><span class="tag">${lesson.minutes} min</span></div>
+              <button class="primary" onclick="show('lesson')">Start Lesson</button>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderLesson(lesson) {
+        document.querySelector("#lesson").innerHTML = `
+          <div class="lesson-grid">
+            <article class="panel">
+              <p class="eyebrow">${lesson.phase}</p>
+              <h3>${lesson.title}</h3>
+              <p>${lesson.objective}</p>
+              <div class="teaching-grid">
+                <div class="teaching-card">
+                  <strong>What this is</strong>
+                  <p>${lesson.meaning}</p>
+                </div>
+                <div class="teaching-card">
+                  <strong>Why it matters</strong>
+                  <p>${lesson.why}</p>
+                </div>
+                <div class="teaching-card">
+                  <strong>What to notice</strong>
+                  <p>${lesson.feel}</p>
+                </div>
+              </div>
+              <div class="master-note">
+                <p class="eyebrow">Master note</p>
+                <p>${lesson.masterNote}</p>
+              </div>
+              ${list("Warmup", lesson.warmup)}
+              ${list("Practice Steps", lesson.steps)}
+              ${list("Common Mistakes", lesson.mistakes)}
+              ${list("Safety", lesson.safety)}
+            </article>
+            <article class="panel stack">
+              <p class="eyebrow">Check in</p>
+              <h3>Log your practice</h3>
+              <p>${lesson.reflection}</p>
+              <label>Difficulty <input id="difficulty" type="range" min="1" max="5" value="3"></label>
+              <label>Confidence <input id="confidence" type="range" min="1" max="5" value="3"></label>
+              <label>Notes <textarea id="notes" rows="4" placeholder="What felt clear? What needs review?"></textarea></label>
+              <button class="primary" id="complete">Complete Lesson</button>
+            </article>
+          </div>
+        `;
+        document.querySelector("#complete").addEventListener("click", () => complete(lesson));
+      }
+
+      function renderLibrary() {
+        document.querySelector("#library").innerHTML = `<div class="library">${techniques.map((item) => `
+          <article class="card">
+            <p class="eyebrow">${item.phase}</p>
+            <h3>${item.technique}</h3>
+            <p>${item.objective}</p>
+            <div class="meta"><span class="tag">${item.minutes} min lesson</span></div>
+          </article>
+        `).join("")}</div>`;
+      }
+
+      function renderProgress() {
+        const latest = state.logs[state.logs.length - 1];
+        document.querySelector("#progress").innerHTML = `
+          <div class="progress-grid">
+            <article class="panel">
+              <p class="eyebrow">Path readiness</p>
+              <h3>${percent()}% through the beginner sequence</h3>
+              <div class="progress-track"><span style="width:${percent()}%"></span></div>
+              <p>${state.completed.length ? "Keep noting the transition that deserves review." : "Complete the first lesson to begin your progress trail."}</p>
+            </article>
+            <article class="panel"><h3>${state.logs.length}</h3><p>Practice logs</p></article>
+          </div>
+          <section class="panel" style="margin-top:20px;">
+            <p class="eyebrow">Recent notes</p>
+            ${latest ? state.logs.slice().reverse().map((log) => `<p><strong>${log.title}</strong><br>${clean(log.notes || "No notes added.")}</p>`).join("") : "<p>No notes yet.</p>"}
+          </section>
+        `;
+      }
+
+      function renderSensei(lesson) {
+        document.querySelector("#sensei").innerHTML = `
+          <article class="panel">
+            <p class="eyebrow">Prototype AI Sensei</p>
+            <h3>Guidance grounded in today's lesson</h3>
+            <p>Today is ${lesson.title}. Focus on ${lesson.technique.toLowerCase()} and keep the work slow enough that posture, breath, and safety stay visible.</p>
+            <div class="meta">
+              <button class="chip" data-reply="simple">Explain simply</button>
+              <button class="chip" data-reply="quiz">Quiz me</button>
+              <button class="chip" data-reply="light">Lighter session</button>
+            </div>
+            <p id="sensei-reply" class="tag">Choose a prompt above.</p>
+          </article>
+        `;
+        document.querySelectorAll("[data-reply]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const type = button.dataset.reply;
+            document.querySelector("#sensei-reply").textContent =
+              type === "quiz"
+                ? `Quiz: What is the main safety point for ${lesson.technique}?`
+                : type === "light"
+                  ? `Do the warmup, then practice only the first two steps for 10 minutes. Stop while your attention is clean.`
+                  : `${lesson.technique} is today's doorway. Learn the shape, notice tension, reset, and repeat slowly.`;
+          });
+        });
+      }
+
+      function complete(lesson) {
+        if (!state.completed.includes(lesson.title)) {
+          state.completed.push(lesson.title);
+        }
+        state.logs.push({
+          title: lesson.title,
+          difficulty: document.querySelector("#difficulty").value,
+          confidence: document.querySelector("#confidence").value,
+          notes: document.querySelector("#notes").value.trim()
+        });
+        save();
+        render();
+        show("progress");
+      }
+
+      function list(title, items) {
+        return `<section class="section"><h3>${title}</h3><ol>${items.map((item) => `<li>${item}</li>`).join("")}</ol></section>`;
+      }
+
+      function clean(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
+      }
+
+      window.show = show;
+    </script>
+  </body>
+</html>

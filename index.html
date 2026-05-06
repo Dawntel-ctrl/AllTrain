@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AllTrain Iaido</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="App navigation">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">AllTrain</p>
+            <h1>Iaido Path</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-screen="dashboard" title="Dashboard">
+            <span aria-hidden="true">D</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-screen="lesson" title="Daily lesson">
+            <span aria-hidden="true">L</span>
+            <span>Lesson</span>
+          </button>
+          <button class="nav-item" type="button" data-screen="library" title="Technique library">
+            <span aria-hidden="true">B</span>
+            <span>Library</span>
+          </button>
+          <button class="nav-item" type="button" data-screen="progress" title="Progress">
+            <span aria-hidden="true">P</span>
+            <span>Progress</span>
+          </button>
+          <button class="nav-item" type="button" data-screen="sensei" title="AI Sensei">
+            <span aria-hidden="true">S</span>
+            <span>Sensei</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <p>Training guidance only. Formal rank and live-blade instruction require a qualified teacher.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section id="setup-screen" class="setup-screen">
+          <div class="setup-panel">
+            <p class="eyebrow">Begin the path</p>
+            <h2>Set your Iaido goal</h2>
+            <p class="setup-copy">Tell AllTrain where you want to go. The prototype will build a beginner daily path from the Iaido foundations curriculum.</p>
+
+            <form id="goal-form" class="goal-form">
+              <label>
+                Goal
+                <textarea id="goal-input" rows="3" placeholder="I want to get to 2nd Dan in Iaido"></textarea>
+              </label>
+
+              <div class="form-grid">
+                <label>
+                  Experience
+                  <select id="experience-input">
+                    <option value="new">New to Iaido</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                  </select>
+                </label>
+
+                <label>
+                  Days per week
+                  <input id="frequency-input" type="number" min="1" max="7" value="4">
+                </label>
+
+                <label>
+                  Equipment
+                  <select id="equipment-input">
+                    <option value="bokken">Bokken</option>
+                    <option value="iaito">Iaito</option>
+                    <option value="none">No equipment yet</option>
+                  </select>
+                </label>
+
+                <label>
+                  Training context
+                  <select id="context-input">
+                    <option value="solo">Solo</option>
+                    <option value="dojo">Dojo</option>
+                    <option value="both">Both</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Limitations or safety notes
+                <input id="limitations-input" type="text" placeholder="Knee pain, small room, shoulder tightness">
+              </label>
+
+              <button class="primary-action" type="submit">Build Today's Path</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="app-screen" class="app-screen hidden">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" id="phase-label">Iaido Foundations</p>
+              <h2 id="screen-title">Dashboard</h2>
+            </div>
+            <button id="reset-button" class="ghost-button" type="button">Reset Path</button>
+          </header>
+
+          <section id="dashboard" class="screen active-screen"></section>
+          <section id="lesson" class="screen"></section>
+          <section id="library" class="screen"></section>
+          <section id="progress" class="screen"></section>
+          <section id="sensei" class="screen"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="data/iaido/beginner-curriculum.browser.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
